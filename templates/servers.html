@@ -1,0 +1,60 @@
+{{define "servers.html"}}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VPN Servers</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .nav { background: #333; padding: 10px; color: white; }
+        .nav a { color: white; margin-right: 15px; text-decoration: none; }
+        .container { max-width: 1000px; margin: 20px auto; }
+        .server-card { 
+            border: 1px solid #ddd; 
+            padding: 15px; 
+            margin: 10px 0; 
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        .server-card h3 { margin: 0 0 10px 0; }
+         .status-online { color: green; font-weight: bold; }
+        .status-offline { color: red; font-weight: bold; }
+        .connect-btn {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .connect-btn:hover { background: #0052a3; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/servers">Servers</a>
+        <a href="/logout" style="float: right;">Logout</a>
+    </div>
+
+    <div class="container">
+        <h1>VPN Servers</h1>
+       
+      {{if .Servers}}
+        {{range .Servers}}
+        <div class="server-card">
+    <h3>{{.name}} ({{.country}})</h3>
+    <p><strong>Load:</strong> {{.load}}%</p>
+    <p><strong>Status:</strong> <span class="status-online">online</span></p>  <!-- Hardcode "online" since all servers are active -->
+    <p><strong>IP:</strong> {{.endpoint}}</p>  <!-- Use endpoint which has IP:port -->
+    <p><strong>City:</strong> {{.city}}</p>
+    <button class="connect-btn">Connect to {{.name}}</button>
+</div>
+         {{end}}
+        {{else}}
+        <p>No servers available or failed to load servers.</p>
+        {{end}}
+    </div>
+</body>
+</html>
+{{end}}

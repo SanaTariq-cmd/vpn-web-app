@@ -1,0 +1,17 @@
+{{define "error.html"}}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Error</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; }
+        .error { color: red; font-size: 20px; }
+        .back { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="error">{{.Error}}</div>
+    <div class="back"><a href="/dashboard">Back to Dashboard</a></div>
+</body>
+</html>
+{{end}}
